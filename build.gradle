@@ -1,5 +1,5 @@
 plugins {
-    id 'io.jmix' version '2.5.0'
+    id 'io.jmix' version '2.7.6'
     id 'java'
     id 'org.jetbrains.gradle.plugin.idea-ext' version '1.1.9'
 }
@@ -8,7 +8,7 @@ apply plugin: 'org.springframework.boot'
 apply plugin: 'com.vaadin'
 
 jmix {
-    bomVersion = '2.5.0'
+    bomVersion = '2.7.6'
 }
 
 group = 'com.company'
@@ -36,7 +36,6 @@ dependencies {
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
 
-    runtimeOnly 'org.hsqldb:hsqldb'
 
     testImplementation('org.springframework.boot:spring-boot-starter-test') {
         exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
@@ -48,6 +47,7 @@ dependencies {
     implementation 'io.jmix.quartz:jmix-quartz-starter'
     implementation 'io.jmix.quartz:jmix-quartz-flowui-starter'
     implementation 'io.jmix.jmxconsole:jmix-jmxconsole-starter'
+    implementation 'org.postgresql:postgresql'
 }
 
 configurations.implementation {
@@ -68,4 +68,5 @@ idea {
 
 vaadin {
     optimizeBundle = false
+    requireHomeNodeExec = true
 }

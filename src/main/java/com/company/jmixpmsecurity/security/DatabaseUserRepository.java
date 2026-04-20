@@ -1,6 +1,7 @@
 package com.company.jmixpmsecurity.security;
 
 import com.company.jmixpmsecurity.entity.User;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import io.jmix.securitydata.user.AbstractDatabaseUserRepository;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.core.GrantedAuthority;
@@ -27,5 +28,11 @@ public class DatabaseUserRepository extends AbstractDatabaseUserRepository<User>
 
     @Override
     protected void initAnonymousUser(final User anonymousUser) {
+//        final Collection<GrantedAuthority> authorities = getGrantedAuthoritiesBuilder()
+//
+//                .addResourceRole(AnonymousUserRole.CODE)
+//
+//                .build();
+//        anonymousUser.setAuthorities(authorities);
     }
 }
